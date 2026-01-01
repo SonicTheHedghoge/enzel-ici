@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Funny Question Game</title>
+
+<!-- --------------------------------------------------- -->
+<!--  Some fun styling – feel free to change colours etc -->
+<!-- --------------------------------------------------- -->
+<style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:"Comic Sans MS",cursive,Arial,sans-serif;background:#111;color:#fff}
+    #app{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%}
+    h1{font-size:2.8rem;margin:20px 0;text-align:center}
+    .btn-group{display:flex;gap:20px;margin:20px 0}
+    button{
+        font-size:1.5rem;padding:12px 24px;border:none;border-radius:8px;
+        cursor:pointer;transition:transform .1s;
+        background:#4a90e2;color:#fff;min-width:100px;
+    }
+    button:hover{transform:scale(1.07);background:#357ab8}
+    button:active{transform:scale(0.97)}
+    #result .code-box{
+        background:#222;padding:20px 30px;border-radius:8px;
+        display:flex;align-items:center;gap:15px;margin:20px 0;
+        font-size:1.8rem;
+    }
+    #result .code-box span{font-weight:bold}
+    #toast{
+        position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+        background:rgba(0,150,0,.9);color:#fff;padding:10px 20px;
+        border-radius:6px;opacity:0;transition:opacity .3s;
+    }
+    #toast.show{opacity:1}
+    @media (max-width:600px){
+        h1{font-size:2rem}
+        button{font-size:1.2rem;padding:10px 18px}
+        #result .code-box{font-size:1.4rem}
+    }
+</style>
+</head>
+
+<body>
+<div id="app">
+    <!-- ---------- STEP 1 ---------- -->
+    <section id="step1">
+        <h1>Ahla, Are you bedis?</h1>
+        <div class="btn-group">
+            <button class="first-choice">yes</button>
+            <button class="first-choice">yes</button>
+        </div>
+    </section>
+
+    <!-- ---------- STEP 2 ---------- -->
+    <section id="step2" style="display:none">
+        <h1>bech tji ellila walla le ?</h1>
+        <div class="btn-group">
+            <button id="yes2">yes</button>
+            <button id="no2">no</button>
+        </div>
+    </section>
+
+    <!-- ---------- RESULT ---------- -->
+    <section id="result" style="display:none; text-align:center">
+        <h2>Here is your code:</h2>
+        <div class="code-box">
+            <span id="code-text"></span>
+            <button id="copyBtn">Copy</button>
+        </div>
+        <h1>Thank you for participating in the game</h1>
+    </section>
+</div>
+
+<div id="toast">Copied!</div>
+
+<script>
+/* --------------------------------------------------- */
+/*  Simple state‑machine – show/hide sections           */
+/* --------------------------------------------------- */
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const result = document.getElementById('result');
+const codeSpan = document.getElementById('code-text');
+const copyBtn = document.getElementById('copyBtn');
+const toast = document.getElementById('toast');
+
+/* STEP 1 → STEP 2 ------------------------------------------------ */
+document.querySelectorAll('.first-choice').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        step1.style.display = 'none';
+        step2.style.display = 'block';
+    });
+});
+
+/* STEP 2 → RESULT ----------------------------------------------- */
+document.getElementById('yes2').addEventListener('click',()=>showResult('xbgvy'));
+document.getElementById('no2').addEventListener('click',()=>showResult('BOOBIES'));
+
+function showResult(code){
+    step2.style.display = 'none';
+    codeSpan.textContent = code;
+    result.style.display = 'block';
+}
+
+/* COPY TO CLIPBOARD --------------------------------------------- */
+copyBtn.addEventListener('click', async()=>{
+    const txt = codeSpan.textContent;
+    try{
+        await navigator.clipboard.writeText(txt);
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'),1500);
+    }catch(e){
+        alert('Copy failed. Your browser may not support this feature.');
+    }
+});
+
+/* OPTIONAL: allow hitting Enter/Space on any button for accessibility.
+   (Browsers already do this for <button> elements, so nothing extra needed.) */
+</script>
+</body>
+</html>
